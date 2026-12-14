@@ -1,0 +1,573 @@
+:root {
+  --bg-color: #030712;
+  --panel-bg: rgba(10, 17, 33, 0.75);
+  --cyan: #00f0ff;
+  --cyan-glow: rgba(0, 240, 255, 0.45);
+  --gold: #ffb703;
+  --gold-glow: rgba(255, 183, 3, 0.4);
+  --blue-dark: #0f172a;
+  --border-color: rgba(0, 240, 255, 0.25);
+  --text-primary: #e2e8f0;
+  --text-muted: #64748b;
+  --danger: #ef4444;
+  --success: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.08) 0%, transparent 60%),
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 30px 30px, 30px 30px;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Pretendard", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+/* 상단 홀로그램 헤더 */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(3, 7, 18, 0.85);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.system-tag {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  padding: 2px 8px;
+  border: 1px solid var(--cyan);
+  border-radius: 4px;
+  background: rgba(0, 240, 255, 0.1);
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+.logo-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  background: linear-gradient(135deg, #ffffff, var(--cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.system-status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--cyan);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+/* 메인 대시보드 그리드 */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr 340px;
+  gap: 20px;
+  padding: 24px;
+  flex: 1;
+  max-width: 1600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* 카드 패널 공통 */
+.hud-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 8px;
+}
+
+.panel-title {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: var(--cyan);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* 중앙 아크 리액터 영역 */
+.center-reactor-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  position: relative;
+}
+
+.reactor-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reactor-outer-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px dashed rgba(0, 240, 255, 0.35);
+  border-radius: 50%;
+  animation: rotate-cw 25s linear infinite;
+}
+
+.reactor-mid-ring {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border: 2px solid rgba(0, 240, 255, 0.5);
+  border-top-color: var(--gold);
+  border-bottom-color: var(--gold);
+  border-radius: 50%;
+  animation: rotate-ccw 14s linear infinite;
+}
+
+.reactor-inner-ring {
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  border: 2px dashed rgba(255, 183, 3, 0.6);
+  border-radius: 50%;
+  animation: rotate-cw 8s linear infinite;
+}
+
+.reactor-core {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 10%, #00f0ff 60%, rgba(0, 240, 255, 0.2) 100%);
+  box-shadow: 
+    0 0 30px var(--cyan),
+    0 0 60px var(--cyan-glow),
+    inset 0 0 20px #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #030712;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.reactor-container:hover .reactor-core {
+  transform: scale(1.08);
+  box-shadow: 
+    0 0 45px var(--cyan),
+    0 0 90px var(--cyan-glow),
+    inset 0 0 30px #ffffff;
+}
+
+.reactor-container.active .reactor-core {
+  background: radial-gradient(circle, #ffffff 15%, var(--gold) 65%, rgba(255, 183, 3, 0.3) 100%);
+  box-shadow: 
+    0 0 50px var(--gold),
+    0 0 100px var(--gold-glow);
+}
+
+@keyframes rotate-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotate-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* 박수 감지기 센서 UI */
+.clap-detector-box {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 10px;
+  padding: 14px 18px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.clap-leds-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.clap-led {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.led-light {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 1px solid #334155;
+  transition: all 0.15s ease;
+}
+
+.led-light.active-1 {
+  background: var(--gold);
+  border-color: #ffffff;
+  box-shadow: 0 0 15px var(--gold);
+}
+
+.led-light.active-2 {
+  background: var(--cyan);
+  border-color: #ffffff;
+  box-shadow: 0 0 20px var(--cyan);
+}
+
+.mic-meter-container {
+  width: 100%;
+  height: 8px;
+  background: #0f172a;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+  position: relative;
+}
+
+.mic-meter-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, var(--gold), var(--cyan), var(--danger));
+  transition: width 0.05s ease;
+}
+
+.slider-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+input[type="range"] {
+  accent-color: var(--cyan);
+  cursor: pointer;
+  width: 60%;
+}
+
+/* 음성 파형 비주얼라이저 */
+#audio-visualizer {
+  width: 100%;
+  height: 60px;
+  margin: 12px 0;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* 자비스 대화 상태 텍스트 */
+.jarvis-status-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--cyan);
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 0 10px var(--cyan-glow);
+  margin-bottom: 8px;
+}
+
+.jarvis-sub-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* 하단 명령 입력 바 */
+.command-input-bar {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.command-input-bar input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.command-input-bar input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan-glow);
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, var(--cyan), #00a8ff);
+  color: #030712;
+  border: none;
+  font-weight: 700;
+  padding: 0 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+
+.btn-cyan:hover {
+  box-shadow: 0 0 16px var(--cyan);
+  transform: translateY(-1px);
+}
+
+/* 퀵 액션 도크 */
+.quick-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.action-card-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.action-card-btn:hover {
+  background: rgba(0, 240, 255, 0.1);
+  border-color: var(--cyan);
+  transform: translateX(4px);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.2);
+}
+
+.action-icon {
+  font-size: 1.3rem;
+}
+
+.action-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.action-desc {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 콘솔 로그 터미널 */
+.terminal-window {
+  flex: 1;
+  background: #000000;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.8rem;
+  overflow-y: auto;
+  max-height: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terminal-line {
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.terminal-line.boss {
+  color: var(--gold);
+}
+
+.terminal-line.jarvis {
+  color: var(--cyan);
+}
+
+.terminal-line.sys {
+  color: var(--text-muted);
+}
+
+/* 시스템 텔레메트리 메트릭 */
+.telemetry-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+.telemetry-label {
+  color: var(--text-muted);
+}
+
+.telemetry-val {
+  color: var(--cyan);
+  font-weight: 600;
+}
+
+/* 모달 알림창 */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: var(--blue-dark);
+  border: 1px solid var(--cyan);
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  padding: 24px;
+  box-shadow: 0 0 30px var(--cyan-glow);
+}
+
+.modal-content h3 {
+  color: var(--cyan);
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+.modal-content p {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* 스타크 홀로그램 에어 커서 */
+.stark-air-cursor {
+  position: fixed;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  display: none;
+  transition: transform 0.04s ease-out, opacity 0.2s;
+}
+
+.stark-air-cursor-ring {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--cyan-glow);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stark-air-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+
+.stark-air-cursor.dwell .stark-air-cursor-ring {
+  border-color: var(--gold);
+  box-shadow: 0 0 22px var(--gold-glow);
+  transform: scale(1.2);
+}

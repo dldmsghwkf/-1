@@ -1,0 +1,19 @@
+{
+  "name": "jarvis-laptop-ai",
+  "version": "1.0.0",
+  "description": "Iron Man J.A.R.V.I.S. Personal AI Assistant for Laptop with Double-Clap Activation and Desktop Automation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "jarvis",
+    "ironman",
+    "voice-assistant",
+    "clap-detection",
+    "automation",
+    "desktop-cleaner"
+  ],
+  "author": "J.A.R.V.I.S. Mark VII",
+  "license": "MIT"
+}

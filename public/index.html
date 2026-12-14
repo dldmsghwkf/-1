@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S. - Personal AI Assistant HUD</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- 상단 홀로그램 헤더 -->
+  <header>
+    <div class="logo-area">
+      <span class="system-tag">MARK VII</span>
+      <h1 class="logo-title" style="font-family: 'Orbitron', sans-serif;">J.A.R.V.I.S.</h1>
+    </div>
+    <div class="system-status-indicator">
+      <button id="continuous-chat-btn" title="답변 후 자동으로 다음 질문을 이어서 듣기" style="background: rgba(16,185,129,0.12); border: 1px solid #10b981; color: #10b981; border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; margin-right: 6px;">🎙️ 연속 대화 끔</button>
+      <button id="stop-speak-btn" title="현재 읽고 있는 음성 즉시 정지" style="background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.45); color: #f87171; border-radius: 6px; padding: 4px 9px; font-size: 0.75rem; cursor: pointer; margin-right: 6px;">🔇 말 멈춤</button>
+      <button id="gesture-vision-btn" style="background: rgba(0,240,255,0.12); border: 1px solid var(--cyan); color: var(--cyan); border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; margin-right: 6px;">🖐️ 손동작 제어 끔</button>
+      <button id="ai-brain-btn" style="background: rgba(255,183,3,0.15); border: 1px solid var(--gold); color: var(--gold); border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; margin-right: 6px;">🧠 AI 두뇌 설정</button>
+      <button id="mute-sound-btn" style="background: rgba(0,240,255,0.1); border: 1px solid var(--border-color); color: var(--cyan); border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; margin-right: 10px;">🔔 효과음 켬</button>
+      <span class="status-dot"></span>
+      <span>ONLINE</span>
+    </div>
+  </header>
+
+  <!-- 메인 대시보드 그리드 -->
+  <main class="dashboard-grid">
+
+    <!-- 좌측: 퀵 액션 & 생성소 (보스의 원클릭 명령) -->
+    <section class="hud-panel">
+      <div class="panel-header">
+        <span class="panel-title">Command Deck</span>
+        <span style="font-size: 0.75rem; color: var(--cyan);">원클릭 제어</span>
+      </div>
+
+      <div class="quick-actions-list">
+        <button class="action-card-btn" data-action="clean_desktop">
+          <span class="action-icon">🧹</span>
+          <div>
+            <div class="action-title">바탕화면 자동 정리</div>
+            <div class="action-desc">어질러진 파일들을 문서/이미지별 안전 분류</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="create_web">
+          <span class="action-icon">🚀</span>
+          <div>
+            <div class="action-title">웹 프로젝트 즉시 생성</div>
+            <div class="action-desc">최신 웹앱 템플릿 생성 후 브라우저 오픈</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="create_memo">
+          <span class="action-icon">📝</span>
+          <div>
+            <div class="action-title">오늘의 일일 메모 생성</div>
+            <div class="action-desc">오늘 날짜 업무 일지 템플릿 열기</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="open_naver">
+          <span class="action-icon">🟢</span>
+          <div>
+            <div class="action-title">네이버 바로가기</div>
+            <div class="action-desc">네이버 메인 접속 (또는 음성 검색)</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="youtube_first">
+          <span class="action-icon">▶️</span>
+          <div>
+            <div class="action-title">유튜브 첫 영상 즉시 재생</div>
+            <div class="action-desc">첫 번째 인기 동영상 바로 실행</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="coding_mode">
+          <span class="action-icon">💻</span>
+          <div>
+            <div class="action-title">코딩 워크스페이스 모드</div>
+            <div class="action-desc">VS Code 및 개발 환경 동시 셋업</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="relax_mode">
+          <span class="action-icon">☕</span>
+          <div>
+            <div class="action-title">휴식 & Lo-fi 모드</div>
+            <div class="action-desc">마인드 쿨다운을 위한 음악 재생</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="system_diag">
+          <span class="action-icon">🛡️</span>
+          <div>
+            <div class="action-title">시스템 상태 진단</div>
+            <div class="action-desc">CPU, RAM, 배터리 실시간 음성 브리핑</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="take_screenshot">
+          <span class="action-icon">📸</span>
+          <div>
+            <div class="action-title">현재 화면 스크린샷</div>
+            <div class="action-desc">고화질 PNG로 화면 즉시 캡처 저장</div>
+          </div>
+        </button>
+
+        <button class="action-card-btn" data-action="show_windows">
+          <span class="action-icon">🪟</span>
+          <div>
+            <div class="action-title">열린 화면 한눈에 보기</div>
+            <div class="action-desc">켜져 있는 모든 앱 창 전체 전환 뷰</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 중앙: 아크 리액터 & 박수 감지기 센서 HUD -->
+    <section class="hud-panel center-reactor-panel">
+      <div class="panel-header" style="width: 100%;">
+        <span class="panel-title">Acoustic & Arc Reactor Core</span>
+        <span style="font-size: 0.75rem; color: var(--gold);">DOUBLE CLAP SENSOR</span>
+      </div>
+
+      <!-- 아크 리액터 코어 (클릭 시에도 즉시 자비스 기동) -->
+      <div class="reactor-container" id="reactor-container" title="클릭하여 자비스 즉시 활성화">
+        <div class="reactor-outer-ring"></div>
+        <div class="reactor-mid-ring"></div>
+        <div class="reactor-inner-ring"></div>
+        <div class="reactor-core">
+          <span>JARVIS</span>
+        </div>
+      </div>
+
+      <!-- 자비스 상태 텍스트 -->
+      <div class="jarvis-status-text" id="jarvis-status">
+        J.A.R.V.I.S. 대기 중
+      </div>
+      <div class="jarvis-sub-text" id="jarvis-sub">
+        <strong>"자비스"</strong>라고 부르거나 손뼉을 <strong>짝! 짝!</strong> 치면, <em>"말씀하세요"</em> 응답 후 음성을 듣습니다.
+      </div>
+
+      <!-- 음성 파형 캔버스 -->
+      <canvas id="audio-visualizer"></canvas>
+
+      <!-- 박수 감지 센서 패널 -->
+      <div class="clap-detector-box">
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted);">
+          <span>AUDIO LEVEL (MIC)</span>
+          <span>CLAP TRIGGER DETECTOR</span>
+        </div>
+
+        <div class="mic-meter-container">
+          <div class="mic-meter-bar" id="mic-meter-bar"></div>
+        </div>
+
+        <div class="clap-leds-row">
+          <div class="clap-led">
+            <div class="led-light" id="led-1"></div>
+            <span>1st CLAP</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--cyan); font-weight: 700;">➔</div>
+          <div class="clap-led">
+            <div class="led-light" id="led-2"></div>
+            <span>2nd CLAP</span>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <span>감지 민감도:</span>
+          <input type="range" id="sensitivity-slider" min="10" max="95" value="65">
+          <span id="sensitivity-val" style="color: var(--cyan); font-weight: 600;">65%</span>
+        </div>
+      </div>
+
+      <!-- 스타크 모션 비전 (손동작 카메라 HUD) 마운트 영역 -->
+      <div id="vision-hud-mount">
+        <div class="vision-hud-box" id="vision-hud-box" style="display: none; width: 100%; margin-top: 15px; background: rgba(0, 240, 255, 0.04); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; position: relative;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-family: 'Orbitron', sans-serif; font-size: 0.75rem; color: var(--gold); letter-spacing: 1px;">🖐️ STARK VISION</span>
+              <button id="vision-pip-btn" title="바탕화면 구석에 항상 떠 있는 미니 플로팅 창으로 띄우기" style="background: rgba(0,240,255,0.1); border: 1px solid var(--border-color); color: var(--cyan); border-radius: 4px; padding: 2px 7px; font-size: 0.7rem; cursor: pointer;">📌 항상 위 미니창</button>
+              <button id="vision-click-mode-btn" title="오클릭 방지를 위한 클릭 모드 토글" style="background: rgba(255,183,3,0.1); border: 1px solid var(--gold); color: var(--gold); border-radius: 4px; padding: 2px 7px; font-size: 0.7rem; cursor: pointer;">🤏 클릭 켬</button>
+            </div>
+            <span id="vision-gesture-badge" style="background: rgba(0,240,255,0.15); border: 1px solid var(--cyan); color: var(--cyan); font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;">손동작 대기 중</span>
+          </div>
+          
+          <div style="position: relative; width: 100%; height: 180px; background: #000; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            <video id="vision-video" playsinline muted style="display: none;"></video>
+            <canvas id="vision-canvas" style="width: 100%; height: 100%; object-fit: cover;"></canvas>
+            <div id="vision-overlay-guide" style="position: absolute; bottom: 6px; left: 6px; right: 6px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-around; font-size: 0.7rem; color: rgba(255,255,255,0.9); background: rgba(0,0,0,0.78); padding: 5px 8px; border-radius: 4px; border: 1px solid rgba(0,240,255,0.25);">
+              <span>👆 <strong>검지:</strong> 커서</span>
+              <span>🤏 <strong>엄지+검지:</strong> 클릭</span>
+              <span>🖐️➔✊ <strong>손 폈다 오므리기:</strong> 열린 화면 다 보기</span>
+              <span>👉 <strong>손 넘기기:</strong> 앱 전환</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 하단 명령 입력 바 -->
+      <div class="command-input-bar">
+        <input type="text" id="command-input" placeholder="보스, 직접 명령어를 입력하셔도 됩니다 (예: 바탕화면 정리, 웹 프로젝트 만들어줘)..." autocomplete="off">
+        <button class="btn-cyan" id="send-btn">EXECUTE</button>
+      </div>
+    </section>
+
+    <!-- 우측: 자비스 통신 로그 & 시스템 텔레메트리 -->
+    <section class="hud-panel">
+      <div class="panel-header">
+        <span class="panel-title">Telemetry & Logs</span>
+        <span style="font-size: 0.75rem; color: var(--cyan);">LIVE FEED</span>
+      </div>
+
+      <!-- 시스템 상태 카드 -->
+      <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(0, 240, 255, 0.15); border-radius: 8px; padding: 12px; margin-bottom: 14px;">
+        <div class="telemetry-item">
+          <span class="telemetry-label">RAM 사용률</span>
+          <span class="telemetry-val" id="ram-val">분석 중...</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">가동 시간</span>
+          <span class="telemetry-val" id="uptime-val">확인 중...</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-label">배터리 잔량</span>
+          <span class="telemetry-val" id="battery-val">AC 전원 / 충전 중</span>
+        </div>
+        <div class="telemetry-item" style="margin-bottom: 0;">
+          <span class="telemetry-label">예약 알림/타이머</span>
+          <span class="telemetry-val" id="reminder-val">대기 0건</span>
+        </div>
+      </div>
+
+      <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 1px;">
+        CONVERSATION / EVENT LOGS
+      </div>
+
+      <!-- 터미널 로그 -->
+      <div class="terminal-window" id="terminal-logs">
+        <div class="terminal-line sys">[SYSTEM INITIALIZATION COMPLETE]</div>
+        <div class="terminal-line jarvis">J.A.R.V.I.S.: 보스, 스타크 인더스트리 개인 지원 시스템이 온라인 상태입니다.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 바탕화면 정리 결과 모달 -->
+  <div class="modal-overlay" id="summary-modal" onclick="if(event.target === this) this.style.display='none'">
+    <div class="modal-content">
+      <h3>📁 바탕화면 정리 완료</h3>
+      <div id="modal-details"></div>
+      <button class="btn-cyan" style="width: 100%; padding: 10px;" onclick="document.getElementById('summary-modal').style.display='none'">확인 완료</button>
+    </div>
+  </div>
+
+  <!-- AI 두뇌 & 자가 학습 센터 모달 -->
+  <div class="modal-overlay" id="brain-modal" onclick="if(event.target === this) this.style.display='none'">
+    <div class="modal-content" style="max-width: 620px; max-height: 88vh; overflow-y: auto; text-align: left;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="color: var(--gold); margin: 0; display: flex; align-items: center; gap: 8px;">
+          <span>🧠</span> J.A.R.V.I.S. AI 두뇌 & 학습 센터
+        </h3>
+        <span id="brain-status-pill" style="font-size: 0.72rem; padding: 3px 9px; border-radius: 12px; background: rgba(0,240,255,0.12); border: 1px solid var(--cyan); color: var(--cyan);">자율 지능 v5.0</span>
+      </div>
+
+      <!-- 1. 제미나이 급 초지능 연동 -->
+      <div style="background: rgba(255, 183, 3, 0.06); border: 1px solid rgba(255, 183, 3, 0.3); border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 0.82rem; line-height: 1.5;">
+        <div style="color: var(--gold); font-weight: 700; margin-bottom: 4px;">✨ 제미나이(Gemini) 급 초지능 탑재 (0원 평생 무료)</div>
+        <div style="color: #cbd5e1; font-size: 0.78rem; margin-bottom: 8px;">
+          아래 링크에서 구글 로그인만 하면 <strong>카드 등록 없이 100% 무료</strong> API Key를 10초 만에 받을 수 있습니다. 키를 등록하면 자비스가 어떤 자연어 질문·연속 대화·복잡한 PC 제어도 제미나이처럼 완벽하게 이해합니다!
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+          <input type="password" id="gemini-key-input" placeholder="AIzaSy... (무료 Gemini API 키 붙여넣기)" style="flex: 1; background: rgba(0,0,0,0.55); border: 1px solid var(--border-color); color: #fff; padding: 8px 10px; border-radius: 6px; font-family: monospace; font-size: 0.82rem;">
+          <button id="test-brain-btn" style="padding: 8px 12px; background: rgba(0,240,255,0.14); border: 1px solid var(--cyan); color: var(--cyan); border-radius: 6px; cursor: pointer; font-size: 0.78rem;">연결 테스트</button>
+          <button class="btn-cyan" id="save-brain-btn" style="padding: 8px 14px; font-size: 0.78rem;">저장</button>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--cyan); font-size: 0.76rem; text-decoration: underline;">
+            🔗 Google AI Studio에서 무료 API 키 바로 받기 (새 창)
+          </a>
+          <span id="brain-test-result" style="font-size: 0.75rem; color: #94a3b8;"></span>
+        </div>
+      </div>
+
+      <!-- 2. 직접 AI 학습시키기 (지식 & 단축 명령) -->
+      <div style="background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.25); border-radius: 8px; padding: 12px; margin-bottom: 14px;">
+        <div style="color: var(--cyan); font-weight: 700; font-size: 0.85rem; margin-bottom: 8px;">🎓 자비스에게 직접 학습시키기 (음성으로도 가능)</div>
+        
+        <!-- 지식 학습 -->
+        <div style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed rgba(0,240,255,0.15);">
+          <div style="font-size: 0.76rem; color: #cbd5e1; margin-bottom: 5px;">
+            <strong>① 지식/정보 기억시키기</strong> (예: 음성으로 <em>"내 차 번호는 1234라고 기억해줘"</em>)
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="learn-fact-topic" placeholder="주제 (예: 내 이름)" style="flex: 1; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: #fff; padding: 6px 8px; border-radius: 5px; font-size: 0.8rem;">
+            <input type="text" id="learn-fact-content" placeholder="기억할 내용 (예: 보스 이름은 정영이고 드론을 좋아함)" style="flex: 2; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: #fff; padding: 6px 8px; border-radius: 5px; font-size: 0.8rem;">
+            <button id="add-fact-btn" class="btn-cyan" style="padding: 6px 12px; font-size: 0.78rem;">학습</button>
+          </div>
+        </div>
+
+        <!-- 맞춤 명령 학습 -->
+        <div>
+          <div style="font-size: 0.76rem; color: #cbd5e1; margin-bottom: 5px;">
+            <strong>② 나만의 음성 명령 가르치기</strong> (예: <em>"앞으로 작업 시작이라고 하면 메모장 열고 네이버 들어가줘"</em>)
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="learn-macro-trigger" placeholder="내가 말할 문장 (예: 작업 시작)" style="flex: 1; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: #fff; padding: 6px 8px; border-radius: 5px; font-size: 0.8rem;">
+            <input type="text" id="learn-macro-actions" placeholder="실행할 일 (쉼표로 구분: 메모장 열어줘, 네이버 들어가줘)" style="flex: 2; background: rgba(0,0,0,0.5); border: 1px solid var(--border-color); color: #fff; padding: 6px 8px; border-radius: 5px; font-size: 0.8rem;">
+            <button id="add-macro-btn" class="btn-cyan" style="padding: 6px 12px; font-size: 0.78rem;">등록</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 학습된 기억 목록 -->
+      <div style="background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; margin-bottom: 14px;">
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between;">
+          <span>📚 학습된 기억 & 맞춤 명령 목록</span>
+          <span id="memory-count-badge" style="color: var(--cyan);">0건</span>
+        </div>
+        <div id="learned-memory-list" style="max-height: 130px; overflow-y: auto; font-size: 0.78rem; color: #e2e8f0; display: flex; flex-direction: column; gap: 5px;">
+          불러오는 중...
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button style="flex: 1; padding: 9px; background: rgba(255,255,255,0.1); border: 1px solid var(--border-color); color: #fff; border-radius: 6px; cursor: pointer;" onclick="document.getElementById('brain-modal').style.display='none'">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 홀로그램 에어 마우스 커서 -->
+  <div class="stark-air-cursor" id="stark-air-cursor">
+    <div class="stark-air-cursor-ring">
+      <div class="stark-air-cursor-dot"></div>
+    </div>
+  </div>
+
+  <!-- Google MediaPipe AI Hands 엔진 (고정밀 21개 관절 트래킹) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <script src="soundfx.js"></script>
+  <script src="gestureVision.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
